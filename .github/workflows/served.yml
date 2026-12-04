@@ -31,13 +31,15 @@ jobs:
           set -u
           tmp="$RUNNER_TEMP/served"; mkdir -p "$tmp"
           site=$(curl -sSL --max-time 30 -o /dev/null -w '%{url_effective}' "$START/") || { echo "::error::$START did not answer"; exit 1; }
-          site="${site%/}"; host="${site#*://}"; host="${host%%/*}"
+          site="${site%/}"
           echo "Site: $site"
           fail=0
           case "$site" in https://*) ;; *) echo "::error::the site ends up on $site, not HTTPS (turn on Enforce HTTPS)"; fail=1;; esac
-          # HTTP must only redirect to HTTPS (Enforce HTTPS on).
-          loc=$(curl -sS --max-time 30 -o /dev/null -w '%{http_code} %{redirect_url}' "http://$host/") || loc="no answer"
-          case "$loc" in 301\ https://*|308\ https://*) echo "http -> https: ok";; *) echo "::error::http://$host/ answered '$loc', not a redirect to https (turn on Enforce HTTPS)"; fail=1;; esac
+          # HTTP must only redirect to HTTPS (Enforce HTTPS on). Probe the site's own path: without a
+          # custom domain the site lives under the owner's github.io address, whose root may be empty.
+          plain="http://${site#*://}/"
+          loc=$(curl -sS --max-time 30 -o /dev/null -w '%{http_code} %{redirect_url}' "$plain") || loc="no answer"
+          case "$loc" in 301\ https://*|308\ https://*) echo "http -> https: ok";; *) echo "::error::$plain answered '$loc', not a redirect to https (turn on Enforce HTTPS)"; fail=1;; esac
           # Every file, retried for up to 10 minutes while the Pages CDN cache (max-age 600) catches up.
           files=$(cd site && find . -type f | sed 's|^\./||' | sort)
           for f in $files; do
