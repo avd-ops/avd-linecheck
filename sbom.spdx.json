@@ -5,7 +5,7 @@
   "name": "avd-ops/avd-linecheck",
   "documentNamespace": "https://github.com/avd-ops/avd-linecheck/sbom/spdx-2.3",
   "creationInfo": {
-    "created": "2026-12-22T03:18:56Z",
+    "created": "2026-12-22T05:25:35Z",
     "creators": [
       "Organization: avd-ops",
       "Tool: avd-ops-sbom-generator-1.1.0"
@@ -31,40 +31,6 @@
       ]
     },
     {
-      "SPDXID": "SPDXRef-Package-actions-checkout-v7.0.1--3d3c42e5aac5",
-      "name": "actions/checkout",
-      "versionInfo": "v7.0.1 (3d3c42e5aac5)",
-      "downloadLocation": "https://github.com/actions/checkout",
-      "filesAnalyzed": false,
-      "licenseConcluded": "NOASSERTION",
-      "licenseDeclared": "NOASSERTION",
-      "copyrightText": "NOASSERTION",
-      "externalRefs": [
-        {
-          "referenceCategory": "PACKAGE-MANAGER",
-          "referenceType": "purl",
-          "referenceLocator": "pkg:github/actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1"
-        }
-      ]
-    },
-    {
-      "SPDXID": "SPDXRef-Package-actions-setup-python-v7.1.0--6d4fd22b2046",
-      "name": "actions/setup-python",
-      "versionInfo": "v7.1.0 (6d4fd22b2046)",
-      "downloadLocation": "https://github.com/actions/setup-python",
-      "filesAnalyzed": false,
-      "licenseConcluded": "NOASSERTION",
-      "licenseDeclared": "NOASSERTION",
-      "copyrightText": "NOASSERTION",
-      "externalRefs": [
-        {
-          "referenceCategory": "PACKAGE-MANAGER",
-          "referenceType": "purl",
-          "referenceLocator": "pkg:github/actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0"
-        }
-      ]
-    },
-    {
       "SPDXID": "SPDXRef-Package-avd-ops-avd-ops-main--092eab38c9e4",
       "name": "avd-ops/avd-ops",
       "versionInfo": "main (092eab38c9e4)",
@@ -78,6 +44,23 @@
           "referenceCategory": "PACKAGE-MANAGER",
           "referenceType": "purl",
           "referenceLocator": "pkg:github/avd-ops/avd-ops@092eab38c9e42717e128bb6f720d32d607284e7b"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-Package-avd-ops-avd-ops-main--636583d80597",
+      "name": "avd-ops/avd-ops",
+      "versionInfo": "main (636583d80597)",
+      "downloadLocation": "https://github.com/avd-ops/avd-ops",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:github/avd-ops/avd-ops@636583d805976b950acbd2b28c88bcb159135a58"
         }
       ]
     },
@@ -106,17 +89,12 @@
       "relatedSpdxElement": "SPDXRef-Package-avd-linecheck"
     },
     {
-      "spdxElementId": "SPDXRef-Package-actions-checkout-v7.0.1--3d3c42e5aac5",
-      "relationshipType": "BUILD_DEPENDENCY_OF",
-      "relatedSpdxElement": "SPDXRef-Package-avd-linecheck"
-    },
-    {
-      "spdxElementId": "SPDXRef-Package-actions-setup-python-v7.1.0--6d4fd22b2046",
-      "relationshipType": "BUILD_DEPENDENCY_OF",
-      "relatedSpdxElement": "SPDXRef-Package-avd-linecheck"
-    },
-    {
       "spdxElementId": "SPDXRef-Package-avd-ops-avd-ops-main--092eab38c9e4",
+      "relationshipType": "BUILD_DEPENDENCY_OF",
+      "relatedSpdxElement": "SPDXRef-Package-avd-linecheck"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-avd-ops-avd-ops-main--636583d80597",
       "relationshipType": "BUILD_DEPENDENCY_OF",
       "relatedSpdxElement": "SPDXRef-Package-avd-linecheck"
     },
