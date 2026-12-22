@@ -70,14 +70,14 @@ test('the avd-ops design system is vendored at one version and linecheck.css use
 test('the portal opens in the avd-ops shell bar, with the credit line', () => {
   const html = read('site/index.html');
   const bar = (html.match(/<header class="bar">([\s\S]*?)<\/header>/) || [])[1] || '';
-  assert.match(bar, /<a class="brand" href="https:\/\/avd-ops\.dev\/"><img class="mark" src="assets\/brand\/mark\.svg" alt="" width="44" height="44"><span class="name"><span class="word">avd-ops<\/span><span class="tag">Deploy quietly<\/span><\/span><\/a>/);
+  assert.match(bar, /<a class="brand" href="https:\/\/avd-ops\.dev\/"><img class="mark" src="assets\/brand\/mark\.svg" alt="" width="44" height="44"><span class="name"><span class="word">avd-ops<\/span><span class="tag">See, then act<\/span><\/span><\/a>/);
   const notice = (bar.match(/<details class="notice" id="disclaimer">([\s\S]*?)<\/details>/) || [])[1] || '';
   assert.match(notice, /<strong class="short">Not for production<\/strong>/);
   assert.match(notice, /<strong>Personal project, not for production\.<\/strong> Provided "as is," without warranty of any kind/);
   assert.match(notice, /MIT License/);
   assert.match(notice, /Not affiliated with, endorsed by or supported by the author's employer/);
   assert.match(notice, /Not a certification, a compliance attestation or a security audit\./);
-  assert.match(bar, /<a href="https:\/\/avd-ops\.app\/deploy\/">Deploy<\/a><a href="https:\/\/avd-ops\.app\/assess\/">Assess<\/a><a href="https:\/\/avd-ops\.app\/status\/">Status<\/a>/);
+  assert.match(bar, /<a href="https:\/\/avd-ops\.dev\/">Docs<\/a><a href="https:\/\/avd-ops\.app\/assess\/">Assess<\/a><a href="https:\/\/avd-ops\.app\/benchmark\/">Benchmark<\/a><a href="https:\/\/avd-ops\.dev\/blog\/index\.html">Blog<\/a><a href="https:\/\/avd-ops\.app\/status\/">Status<\/a>/);
   assert.match(bar, /class="iconbtn theme"/);
   assert.doesNotMatch(html, /class="iconbtn menu"|class="side"/, 'no side list in a portal');
   assert.match(html, /<p class="credit">A <a href="https:\/\/prignano\.ai\/">prignano\.ai<\/a> production<\/p>/);
